@@ -157,3 +157,26 @@ test('/api/ciqual et statique : web/ servi, sortie de web/ refusée', async () =
   assert.equal((await fetch(`${base}/..%2fserver%2fsrc%2fserver.ts`)).status, 403);
   assert.equal((await fetch(`${base}/nexiste-pas.js`)).status, 404);
 });
+
+test('PWA : page, modules, feuille de style, service worker, manifeste et icônes sont servis', async () => {
+  const types: Record<string, RegExp> = {
+    'index.html': /text\/html/, 'app.js': /javascript/, 'sw.js': /javascript/, 'manifest.webmanifest': /manifest\+json/, 'theme.css': /text\/css/,
+    'icon-192.png': /image\/png/, 'icon-512.png': /image\/png/,
+  };
+  for (const [f, re] of Object.entries(types)) {
+    const r = await fetch(`${base}/${f}`);
+    assert.equal(r.status, 200, f);
+    assert.match(r.headers.get('content-type')!, re, f);
+  }
+  assert.equal((await fetch(`${base}/`)).status, 200);
+  assert.equal((await fetch(`${base}/sw.js`)).headers.get('cache-control'), 'no-store');
+  const html = await (await fetch(`${base}/`)).text();
+  assert.match(html, /<script type="module" src="app\.js">/);
+  // Tout module du service worker (coquille) doit exister, sinon l'installation échoue.
+  const sw = await (await fetch(`${base}/sw.js`)).text();
+  const shell = [...sw.slice(sw.indexOf('SHELL'), sw.indexOf('];')).matchAll(/'\.\/([^']+)'/g)].map((m) => m[1]);
+  assert.ok(shell.includes('app.js') && shell.length > 15);
+  for (const f of shell) assert.equal((await fetch(`${base}/${f}`)).status, 200, `coquille : ${f}`);
+  const man = await (await fetch(`${base}/manifest.webmanifest`)).json();
+  assert.equal(man.display, 'standalone');
+});

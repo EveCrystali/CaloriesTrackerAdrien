@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calories">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Calories</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="haut">
+  <div class="haut-barre">
+    <h1>Calories</h1>
+    <span id="net" class="net" hidden></span>
+  </div>
+  <nav class="onglets" id="onglets" aria-label="Sections">
+    <button data-tab="aujourdhui"><i aria-hidden="true">◉</i><span>Aujourd’hui</span></button>
+    <button data-tab="ajout"><i aria-hidden="true">＋</i><span>Ajouter</span></button>
+    <button data-tab="historique"><i aria-hidden="true">≡</i><span>Historique</span></button>
+    <button data-tab="bilans"><i aria-hidden="true">▥</i><span>Bilans</span></button>
+    <button data-tab="objectifs" class="autre"><i aria-hidden="true">◎</i><span>Objectifs</span></button>
+    <button data-tab="aliments" class="autre"><i aria-hidden="true">❖</i><span>Aliments</span></button>
+    <button data-tab="reglages" class="autre"><i aria-hidden="true">⚙</i><span>Réglages</span></button>
+    <button id="btn-plus" class="plus" aria-expanded="false" aria-controls="feuille-plus"><i aria-hidden="true">⋯</i><span>Plus</span></button>
+  </nav>
+</header>
+<div id="feuille-plus" class="feuille" hidden>
+  <button data-tab="objectifs">Objectifs</button>
+  <button data-tab="aliments">Aliments</button>
+  <button data-tab="reglages">Réglages</button>
+</div>
+
+<main id="main">
+  <section id="p-aujourdhui" class="panneau" hidden></section>
+  <section id="p-ajout" class="panneau" hidden></section>
+  <section id="p-historique" class="panneau" hidden></section>
+  <section id="p-bilans" class="panneau" hidden></section>
+  <section id="p-objectifs" class="panneau" hidden></section>
+  <section id="p-aliments" class="panneau" hidden></section>
+  <section id="p-reglages" class="panneau" hidden></section>
+  <div id="chargement" class="vide">Chargement…</div>
+</main>
+
+<dialog id="dlg-confirm">
+  <form method="dialog">
+    <p id="dc-msg"></p>
+    <div class="actions">
+      <button value="non" class="sec">Annuler</button>
+      <button value="oui" id="dc-ok" class="danger">Supprimer</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-choix">
+  <form method="dialog" id="dch-form">
+    <h2>Choisir un aliment</h2>
+    <input type="search" id="dch-q" placeholder="Rechercher (ex. poulet, riz…)" autocomplete="off" aria-label="Rechercher un aliment">
+    <div id="dch-res" class="liste-choix"></div>
+    <div class="actions"><button value="x" class="sec">Fermer</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-aliment">
+  <form id="da-form" method="dialog">
+    <h2 id="da-titre">Aliment personnel</h2>
+    <p class="aide">Valeurs pour 100 g. Laisse vide ce que tu ne connais pas : « inconnu » n’est jamais compté comme 0.</p>
+    <label>Nom<input id="da-nom" required maxlength="200" autocomplete="off"></label>
+    <label>Marque (facultatif)<input id="da-marque" maxlength="100" autocomplete="off"></label>
+    <div class="champs2">
+      <label>kcal<input id="da-kcal" inputmode="decimal" autocomplete="off"></label>
+      <label>Protéines (g)<input id="da-p" inputmode="decimal" autocomplete="off"></label>
+      <label>Glucides (g)<input id="da-g" inputmode="decimal" autocomplete="off"></label>
+      <label>Lipides (g)<input id="da-l" inputmode="decimal" autocomplete="off"></label>
+      <label>Fibres (g)<input id="da-fibres" inputmode="decimal" autocomplete="off"></label>
+      <label>Sel (g)<input id="da-sel" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <p id="da-err" class="erreur" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" id="da-annule" class="sec">Annuler</button>
+      <button type="submit" class="primaire">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-scan">
+  <form method="dialog">
+    <h2>Scanner un code-barres</h2>
+    <video id="scan-video" playsinline muted></video>
+    <p class="aide" id="scan-etat">Vise le code-barres.</p>
+    <div class="actions"><button value="x" class="sec">Fermer</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Filet : si le module ne démarre pas (script bloqué, navigateur ancien), on le dit au lieu d'une page vide. -->
+<script>
+window.addEventListener('error', function (e) { window.__calErreur = e && e.message; });
+setTimeout(function () {
+  if (window.__calOk) return;
+  var m = document.getElementById('main');
+  m.innerHTML = '<div class="vide"><b>L’application n’a pas pu démarrer.</b><br>Un bloqueur de publicité ou un navigateur trop ancien empêche peut-être le chargement d’un script. Autorise ce site puis recharge.'
+    + (window.__calErreur ? '<br><small>Détail : ' + String(window.__calErreur).replace(/</g, '&lt;') + '</small>' : '') + '</div>';
+}, 4000);
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

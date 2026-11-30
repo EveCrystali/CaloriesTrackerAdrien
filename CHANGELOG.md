@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0.0 — jalon 3 : interface PWA
+- `web/index.html`, `app.js` (noyau : état local + file d'opérations rejouée, application optimiste via `logique.js`,
+  onglets, dialogues) et un module par écran : `aujourdhui.js`, `ajout.js`, `historique.js`, `bilans.js`,
+  `objectifs.js`, `aliments.js`, `reglages.js` (+ `ctx.js` : contexte et aides d'affichage).
+- Ajouter : analyse → cartes de prévisualisation (aliment, grammes, source/confiance en texte, « je confirme »),
+  recalcul local des nutriments, brouillon conservé au rechargement, validation idempotente (id client),
+  `hors_liste` ⇒ `food.add perso:<uuid>` puis `meal.add`.
+- Aujourd'hui, Historique (CSV), Bilans (deux moyennes, comparaison, graphes SVG), Objectifs (avertissement
+  d'incohérence énergétique non bloquant), Aliments (perso, code-barres OFF, scan si `BarcodeDetector`), Réglages.
+- `theme.css` : bleu / orange / neutres (deutéranopie), clair/sombre, 320 px, deux colonnes ≥ 700 px.
+- `sw.js` (coquille hors ligne, `/api/ciqual` seul en cache de données), manifeste, icônes 192/512.
+
 ## 0.2.0.0 — jalon 2 : serveur, Harness A, Open Food Facts, déploiement
 - `web/harnais.js` : Harness A pur (préparation des candidats, consignes et schéma pour Claude, validation stricte
   des `food_id`, repli déterministe, prévisualisation avec nutriments calculés par le code).

@@ -89,17 +89,34 @@ Alias exact = score 100. Préférence « cuit » quand ni cru ni cuit n'est pré
                "base_grammes": "portion bol de riz cuit", "confiance": 80,
                "hors_liste": null | { "nom": "...", "kcal": 0, "p": 0, "g": 0, "l": 0 } }] }
 ```
-4. `valideReponse(reponse, fragments, candidats)` : food_id ∉ candidats du fragment ⇒ ligne « à choisir » ;
-   grammes hors [1, 2000] ⇒ « à confirmer » ; `hors_liste` ⇒ source ESTIMATION, confiance ≤ 50.
-5. `repliDeterministe(fragments, candidats)` : meilleur candidat, grammes = quantité convertie ou portion
-   par défaut (confiance ≤ 60), sinon « à choisir ».
+4. `valideReponse(reponse, prep)` : food_id ∉ candidats du fragment ⇒ ligne « à choisir » ;
+   grammes hors [1, 2000] ⇒ « à confirmer » ; `hors_liste` (accepté seulement si `food_id` vaut "" et que les
+   valeurs sont plausibles) ⇒ source ESTIMATION, confiance ≤ 50. Les grammes DITS par l'utilisateur (g, kg, ml, l…)
+   sont repris tels quels : Claude ne peut pas les modifier. Confiance finale = min(Claude, confiance de l'aliment).
+   Fragment oublié ou réponse malformée ⇒ repli pour ces fragments, signalé dans `erreur`.
+5. `repliDeterministe(prep)` : meilleur candidat (score ≥ 60, ou alias), grammes = quantité convertie, grammes
+   mémorisés ou portion par défaut ; confiance ≤ 60 (sauf alias) ⇒ « à confirmer » ; sinon « à choisir ».
+   Fonctions exportées de `harnais.js` : `preparation`, `SCHEMA`, `SYSTEME`, `messageClaude`, `valideReponse`,
+   `repliDeterministe`, `previsualisation`, et `analyse(texte, index, demande)` (orchestration, `demande` injectée).
 6. Le serveur calcule les nutriments (`nutrition.js`) et renvoie la prévisualisation.
 
-`POST /api/analyse { texte }` →
-`{ via: 'alias'|'claude'|'repli', erreur?: string, lignes: [{ fragment, libelle, food_id|null, nom, grammes|null,
-   kcal, p, g, l, confiance, source, etat: 'ok'|'a_choisir'|'a_confirmer'|'estimation',
-   candidats: [{ id, nom, kcal, score }], hors_liste?: Aliment }] , total: { kcal, p, g, l } }`
-Une seule demande Claude à la fois ; 90 s max ; `--no-claude` ⇒ toujours `repli`.
+`POST /api/analyse { texte }` (≤ 2000 caractères) →
+```
+{ via: 'alias'|'claude'|'repli', erreur?: string,        // erreur = avertissement lisible (repli, fragments oubliés…)
+  lignes: [{ fragment, libelle, quantite, unite, food_id|null, nom, grammes|null, base,
+             kcal, p, g, l, fibres, sel,                   // null si inconnu ou si grammes null
+             confiance, source|null,
+             etat: 'ok'|'a_choisir'|'a_confirmer'|'estimation',
+             via: 'alias'|'claude'|'repli', note,          // origine de CETTE ligne
+             candidats: [{ id, nom, kcal, score, source }], hors_liste?: Aliment }],  // hors_liste sans `id`
+  total: { kcal, p, g, l, fibres, sel, inconnus, incomplet, nbLignes } }   // = nutrition.js#totaux
+```
+États : `ok` (aliment retenu, grammes dans [1 ; 2000], confiance ≥ 70) · `a_confirmer` (grammes hors plage ou
+absents, ou confiance < 70 : l'enregistrement exigera `confirme: true`) · `a_choisir` (aucun aliment retenu :
+`food_id` null, nutriments null) · `estimation` (`hors_liste`, source ESTIMATION, confiance ≤ 50 ; l'interface crée
+l'aliment `perso:<uuid>` par `food.add` à la validation). Le total ne compte jamais un nutriment inconnu comme 0 :
+`incomplet` le signale. Texte sans aliment reconnu ⇒ `lignes: []` + `erreur`.
+Une seule demande Claude à la fois (file de 2 en attente au plus) ; 90 s max ; `--no-claude` ⇒ toujours `repli`.
 
 ## 5. Rapports (`rapports.js`)
 
@@ -119,13 +136,17 @@ implicite : `moyenneSuivie` le divise par les jours renseignés, `moyenneCalenda
 
 | Route | Rôle |
 |---|---|
-| `GET /api/ping` | `{ ok, version }` |
-| `GET /api/state` | `{ version, state }` |
+| `GET /api/ping` | `{ ok, app: 'CaloriesTracker', version, pid, ciqual: <nb d'aliments>, claude: bool }` |
+| `GET /api/state` | `{ version, state }` (sans la mémoire d'idempotence) |
 | `POST /api/ops` | `{ ops: [] }` → `{ version, results: OpResult[] }` |
 | `POST /api/analyse` | Harness A (ci-dessus) |
-| `GET /api/off/:ean` | candidat Open Food Facts mappé en `Aliment` (source OFF) ou 404 |
-| `GET /api/export.csv?debut&fin` | lignes de repas, UTF-8 BOM, `;`, cellules `= + - @` neutralisées |
-| `GET /api/ciqual` | sert `web/data/ciqual.json` (aussi caché par le SW pour la recherche hors ligne) |
+| `GET /api/off/:ean` | `Aliment` Open Food Facts (source OFF, confiance 70) · 400 EAN invalide · 404 inconnu · 422 `PRODUIT_SANS_NUTRITION` · 502 OFF injoignable/trop lent |
+| `GET /api/export.csv?debut&fin` | une ligne par ligne de repas, UTF-8 BOM, `;`, décimales à virgule, inconnu = cellule vide, cellules `= + - @ \t \r` préfixées d'une apostrophe (REC-014) |
+| `GET /api/ciqual` | sert `web/data/ciqual.json` (aussi caché par le SW) ; absent ⇒ `{ version: null, aliments: [] }` + en-tête `x-ciqual: absent` |
+
+Corps JSON ≤ 1 Mo (413). Écritures : `Content-Type: application/json` et `Origin` absente ou de l'hôte servi.
+Journal : route, statut, durée — jamais le texte des repas, les poids ni les codes-barres.
+Options du serveur : `--port` (3005), `--data`, `--ciqual <fichier>`, `--claude <exe>`, `--no-claude`, `--off-url`.
 
 ## 7. Pages (une seule page, onglets)
 

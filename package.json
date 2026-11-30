@@ -1,0 +1,10 @@
+{
+  "name": "calories-tracker-adrien",
+  "private": true,
+  "type": "module",
+  "description": "Assistant nutritionnel personnel — aucune dépendance : ce fichier ne sert qu'à déclarer les modules ES.",
+  "scripts": {
+    "start": "node server/src/server.ts",
+    "test": "node --test \"server/test/*.test.ts\""
+  }
+}

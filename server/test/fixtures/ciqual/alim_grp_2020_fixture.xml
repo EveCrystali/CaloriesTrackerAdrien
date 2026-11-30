@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<!-- FIXTURE DE TEST : format reconstitué de mémoire, À VÉRIFIER sur le fichier réel de l'ANSES. Valeurs de test inventées, PAS des valeurs CIQUAL réelles. -->
+<TABLE>
+<ALIM_GRP>
+<alim_grp_code> 01 </alim_grp_code>
+<alim_ssgrp_code> 0000 </alim_ssgrp_code>
+<alim_ssssgrp_code> 000000 </alim_ssssgrp_code>
+<alim_grp_nom_fr> aides culinaires et ingrédients divers </alim_grp_nom_fr>
+</ALIM_GRP>
+<ALIM_GRP>
+<alim_grp_code> 02 </alim_grp_code>
+<alim_ssgrp_code> 0000 </alim_ssgrp_code>
+<alim_ssssgrp_code> 000000 </alim_ssssgrp_code>
+<alim_grp_nom_fr> féculents (test) </alim_grp_nom_fr>
+</ALIM_GRP>
+<ALIM_GRP>
+<alim_grp_code> 02 </alim_grp_code>
+<alim_ssgrp_code> 0201 </alim_ssgrp_code>
+<alim_ssssgrp_code> 000000 </alim_ssssgrp_code>
+<alim_grp_nom_fr> sous-groupe à ignorer </alim_grp_nom_fr>
+</ALIM_GRP>
+<ALIM_GRP>
+<alim_grp_code> 03 </alim_grp_code>
+<alim_ssgrp_code> 0000 </alim_ssgrp_code>
+<alim_ssssgrp_code> 000000 </alim_ssssgrp_code>
+<alim_grp_nom_fr> viandes (test) </alim_grp_nom_fr>
+</ALIM_GRP>
+</TABLE>

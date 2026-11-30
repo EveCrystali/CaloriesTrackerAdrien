@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<!-- FIXTURE DE TEST : format reconstitué de mémoire, À VÉRIFIER sur le fichier réel de l'ANSES. Valeurs de test inventées, PAS des valeurs CIQUAL réelles. -->
+<TABLE>
+<ALIM>
+<alim_code> 9001 </alim_code>
+<alim_nom_fr> Riz blanc, cuit (test) </alim_nom_fr>
+<alim_grp_code> 02 </alim_grp_code>
+</ALIM>
+<ALIM>
+<alim_code> 9002 </alim_code>
+<alim_nom_fr> Riz blanc, cru (test) </alim_nom_fr>
+<alim_grp_code> 02 </alim_grp_code>
+</ALIM>
+<ALIM>
+<alim_code> 9003 </alim_code>
+<alim_nom_fr> Poulet &amp; sauce, rôti (test) </alim_nom_fr>
+<alim_grp_code> 03 </alim_grp_code>
+</ALIM>
+<ALIM>
+<alim_code> 9004 </alim_code>
+<alim_nom_fr> Sel de table (test) </alim_nom_fr>
+<alim_grp_code> 01 </alim_grp_code>
+</ALIM>
+<ALIM>
+<alim_code> 9005 </alim_code>
+<alim_nom_fr> Aliment sans données (test) </alim_nom_fr>
+<alim_grp_code> 01 </alim_grp_code>
+</ALIM>
+</TABLE>

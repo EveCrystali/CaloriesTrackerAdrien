@@ -1,0 +1,13 @@
+node_modules/
+*.log
+*.tmp
+*.bad
+.claude/settings.local.json
+
+# Données locales (jamais versionnées)
+/data/
+state.json
+snapshots/
+
+# Exports personnels / fichiers sources CIQUAL bruts
+import/

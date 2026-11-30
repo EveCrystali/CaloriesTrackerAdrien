@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<!-- FIXTURE DE TEST : format reconstitué de mémoire, À VÉRIFIER sur le fichier réel de l'ANSES. Valeurs de test inventées, PAS des valeurs CIQUAL réelles. -->
+<TABLE>
+<COMPO>
+<alim_code> 9001 </alim_code>
+<const_code> 328 </const_code>
+<teneur> 130 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9001 </alim_code>
+<const_code> 25003 </const_code>
+<teneur> 2,7 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9001 </alim_code>
+<const_code> 31000 </const_code>
+<teneur> 28,2 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9001 </alim_code>
+<const_code> 40000 </const_code>
+<teneur> 0,3 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9001 </alim_code>
+<const_code> 34100 </const_code>
+<teneur> 0,4 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9001 </alim_code>
+<const_code> 10004 </const_code>
+<teneur> 0,01 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9002 </alim_code>
+<const_code> 328 </const_code>
+<teneur> 350 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9002 </alim_code>
+<const_code> 25003 </const_code>
+<teneur> 7,1 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9002 </alim_code>
+<const_code> 31000 </const_code>
+<teneur> 78 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9002 </alim_code>
+<const_code> 40000 </const_code>
+<teneur> 0,6 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9002 </alim_code>
+<const_code> 34100 </const_code>
+<teneur> 1,3 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9002 </alim_code>
+<const_code> 10004 </const_code>
+<teneur> traces </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9003 </alim_code>
+<const_code> 328 </const_code>
+<teneur> 165 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9003 </alim_code>
+<const_code> 25003 </const_code>
+<teneur> 25,5 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9003 </alim_code>
+<const_code> 31000 </const_code>
+<teneur> &lt; 0,5 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9003 </alim_code>
+<const_code> 40000 </const_code>
+<teneur> 7 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9003 </alim_code>
+<const_code> 34100 </const_code>
+<teneur> - </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9003 </alim_code>
+<const_code> 10004 </const_code>
+<teneur> 0,9 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9004 </alim_code>
+<const_code> 328 </const_code>
+<teneur> 0 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9004 </alim_code>
+<const_code> 25003 </const_code>
+<teneur> traces </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9004 </alim_code>
+<const_code> 31000 </const_code>
+<teneur>   </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9004 </alim_code>
+<const_code> 40000 </const_code>
+<teneur> traces </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9004 </alim_code>
+<const_code> 10004 </const_code>
+<teneur> 98 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9004 </alim_code>
+<const_code> 10110 </const_code>
+<teneur> 39000 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+<COMPO>
+<alim_code> 9001 </alim_code>
+<const_code> 327 </const_code>
+<teneur> 544 </teneur>
+<code_confiance> A </code_confiance>
+</COMPO>
+</TABLE>
